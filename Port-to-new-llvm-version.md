@@ -38,6 +38,14 @@ Edit `bin/install-mulle-clang` to new version values
 
 In the best case thats all the edits we need.
 
+### Create a list of @mulle-objc@ markers
+
+We will do this once before the merge and once after, to check if any markers vanished:
+
+```
+grep -ir '@mulle-objc@' --include "*.[hcm]" --include "*.td" --include "*.cpp" | tee /tmp/markers | wc -l
+```
+
 ### Run migration script
 
 Ensure that the git remote **llvm** is present, and add if not:
