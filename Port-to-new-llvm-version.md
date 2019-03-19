@@ -1,7 +1,7 @@
 The key to porting is the `bin/migrate-to-next-release` script which squashes the current branch and applies it
 to the new llvm version.
 
-## Example steps taken to port 7.0 to 8.0
+## Example: Steps taken to port from llvm 7.0 to llvm 8.0
 
 ### Checkout old mulle-clang and edit version values
 
@@ -25,7 +25,8 @@ Change `bin/migrate-to-next-release` to newer values:
 +NEW_MULLE_DEV_BRANCH="mulle_objclang_80"
 ```
 
-Edit `bin/install-mulle-clang` to new version values
+Edit `bin/install-mulle-clang` to new version values. If you want to check against a release candidate
+of llvm, just uncomment the LLVM_RC line and set the proper number:
 
 ```
 -MULLE_CLANG_VERSION="7.0.0.0"
@@ -36,9 +37,9 @@ Edit `bin/install-mulle-clang` to new version values
 +LLVM_VERSION="8.0.0"
 ```
 
-In the best case thats all the edits we need.
+In the best case that's all the edits we need.
 
-### Create a list of @mulle-objc@ markers
+### Create a list of `@mulle-objc@` markers
 
 We will do this once before the merge and once after, to check if any markers vanished:
 
