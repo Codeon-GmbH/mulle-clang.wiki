@@ -90,3 +90,12 @@ src/mulle-clang/bin/install-mulle-clang --no-lldb --separate
 
 
 
+## Tips
+
+### Fixing compile errors
+
+To catch recurring compile errors, do not rebuild in parallel:
+
+```
+src/mulle-clang/bin/install-mulle-clang -v --no-lldb --separate --no-warn --no-parallel rebuild
+```
