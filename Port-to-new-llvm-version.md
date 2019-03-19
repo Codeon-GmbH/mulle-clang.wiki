@@ -1,7 +1,7 @@
 The key to porting is the `bin/migrate-to-next-release` script which squashes the current branch and applies it
 to the new llvm version.
 
-## Example: Steps taken to port from llvm 7.0 to llvm 8.0
+## Steps taken to port from llvm 7.0 to llvm 8.0
 
 ### Checkout old mulle-clang and edit version values
 
