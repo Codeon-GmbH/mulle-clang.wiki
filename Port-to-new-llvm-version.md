@@ -1,0 +1,42 @@
+The key to porting is the `bin/migrate-to-next-release` script which squashes the current branch and applies it
+to the new llvm version.
+
+## Example steps taken to port 7.0 to 8.0
+
+### Checkout old mulle-clang and modify
+
+Get the current version mulle-clang 7.0 and check it out. This will get converted to 8.0:
+```
+mkdir mulle-clang-80
+cd mulle-clang-80
+mkdir src
+git clone -b mulle_objclang_70 https://github.com/Codeon-GmbH/mulle-clang
+```
+Change `bin/migrate-to-next-release` to newer values:
+
+```
+-OLD_LLVM_BRANCH="release_60"
+-OLD_MULLE_DEV_BRANCH="mulle_objclang_60"
+-NEW_LLVM_BRANCH="release_70"
+-NEW_MULLE_DEV_BRANCH="mulle_objclang_70"
++OLD_LLVM_BRANCH="release_70"
++OLD_MULLE_DEV_BRANCH="mulle_objclang_70"
++NEW_LLVM_BRANCH="release_80"
++NEW_MULLE_DEV_BRANCH="mulle_objclang_80"
+```
+
+Edit `bin/install-mulle-clang` to new version values
+
+```
+-MULLE_CLANG_VERSION="7.0.0.0"
++MULLE_CLANG_VERSION="8.0.0.0"
+-MULLE_LLDB_VERSION="7.0.0.0"
++MULLE_LLDB_VERSION="8.0.0.0"
+-LLVM_VERSION="7.0.0"
++LLVM_VERSION="8.0.0"
+```
+
+In the best case thats all the edits we need.
+
+
+
