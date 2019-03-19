@@ -43,7 +43,10 @@ In the best case thats all the edits we need.
 We will do this once before the merge and once after, to check if any markers vanished:
 
 ```
-grep -ir '@mulle-objc@' --include "*.[hcm]" --include "*.td" --include "*.cpp" | tee /tmp/markers | wc -l
+cd src/mulle-clang
+grep -ir '@mulle-objc@' --include "*.[hcm]" --include "*.td" --include "*.cpp" \
+   | tee /tmp/markers-before.txt \
+   | wc -l
 ```
 
 ### Run migration script
@@ -58,7 +61,31 @@ git remote add llvm https://github.com/llvm-mirror/clang.git
 There will probably be some conflicts. Try to resolve them with **Visual Studio Code**.
 Search for '<<<<<'.
 
+Now check the number of markers again.
 
+```
+cd src/mulle-clang
+grep -ir '@mulle-objc@' --include "*.[hcm]" --include "*.td" --include "*.cpp" \
+   | tee /tmp/markers-after.txt \
+   | wc -l
+diff tee /tmp/markers-after.txt tee /tmp/markers-before.txt
+```
+
+When you think that it looks good, do a first commit:
+
+```
+git commit
+```
+
+You should be on branch `mulle_objclang_80`.
+
+
+### Now check that it runs
+.
+```
+cd ../..
+src/mulle-clang/bin/install-mulle-clang --no-lldb --separate
+```
 
 
 
