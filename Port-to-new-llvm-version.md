@@ -3,7 +3,7 @@ to the new llvm version.
 
 ## Example steps taken to port 7.0 to 8.0
 
-### Checkout old mulle-clang and modify
+### Checkout old mulle-clang and edit version values
 
 Get the current version mulle-clang 7.0 and check it out. This will get converted to 8.0:
 ```
@@ -37,6 +37,20 @@ Edit `bin/install-mulle-clang` to new version values
 ```
 
 In the best case thats all the edits we need.
+
+### Run migration script
+
+Ensure that the git remote **llvm** is present, and add if not:
+
+```
+git remote
+git remote add llvm https://github.com/llvm-mirror/clang.git
+```
+
+There will probably be some conflicts. Try to resolve them with **Visual Studio Code**.
+Search for '<<<<<'.
+
+
 
 
 
