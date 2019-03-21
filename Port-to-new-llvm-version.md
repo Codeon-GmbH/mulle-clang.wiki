@@ -58,7 +58,7 @@ Now run the script
 ./bin/migrate-to-next-release
 ```
 
-If you the skipped made it to the end without errors your're done. This is highly unlikely 
+If the script made it to the end without errors your're done. This is highly unlikely 
 though.
 
 ### Resolve conflicts
@@ -95,3 +95,6 @@ To catch recurring compile errors, do not rebuild in parallel:
 ```
 src/mulle-clang/bin/install-mulle-clang -v --no-lldb --separate --no-warn --no-parallel rebuild
 ```
+
+or go into the `mulle-clang-80/*/build` directory and `ninja install`
+
