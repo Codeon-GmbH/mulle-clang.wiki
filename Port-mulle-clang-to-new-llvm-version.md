@@ -9,9 +9,9 @@ Get the current version mulle-clang 7.0 and check it out. This will get converte
 ```
 mkdir -p mulle-clang-80/src
 cd mulle-clang-80
-git clone -d src/mulle-clang \
-          -b mulle_objclang_70 \
-          https://github.com/Codeon-GmbH/mulle-clang
+git clone -b mulle_objclang_80 \
+          https://github.com/Codeon-GmbH/mulle-clang \
+          src/mulle-clang
 ```
 
 Edit `src/mulle-clang/bin/migrate-to-next-release` to newer values:
