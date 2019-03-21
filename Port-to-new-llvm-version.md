@@ -39,17 +39,6 @@ of llvm, just uncomment the LLVM_RC line and set the proper number:
 
 In the best case that's all the edits we need.
 
-### Create a list of `@mulle-objc@` markers
-
-We will do this once before the merge and once after, to check if any markers vanished:
-
-```
-cd src/mulle-clang
-grep -ir '@mulle-objc@' --include "*.[hcm]" --include "*.td" --include "*.cpp" \
-   | tee /tmp/markers-before.txt \
-   | wc -l
-```
-
 ### Run migration script
 
 Ensure that the git remote **llvm** is present, and add if not:
@@ -59,17 +48,22 @@ git remote
 git remote add llvm https://github.com/llvm-mirror/clang.git
 ```
 
-There will probably be some conflicts. Try to resolve them with **Visual Studio Code**.
-Search for '<<<<<'.
-
-Now check the number of markers again.
+Now run the script
 
 ```
-cd src/mulle-clang
-grep -ir '@mulle-objc@' --include "*.[hcm]" --include "*.td" --include "*.cpp" \
-   | tee /tmp/markers-after.txt \
-   | wc -l
-diff tee /tmp/markers-after.txt tee /tmp/markers-before.txt
+./bin/migrate-to-next-release
+```
+
+If you the skipped made it to the end without errors your're done. This is highly unlikely 
+though.
+
+### Resolve conflicts
+
+There will probably be some conflicts. Resolve them (Hint: use **Visual Studio Code**)
+by search for '>>>>>>'.
+
+```
+./bin/migrate-to-next-release continue
 ```
 
 When you think that it looks good, do a first commit:
