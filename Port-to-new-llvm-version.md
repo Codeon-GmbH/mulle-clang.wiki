@@ -7,12 +7,14 @@ to the new llvm version.
 
 Get the current version mulle-clang 7.0 and check it out. This will get converted to 8.0:
 ```
-mkdir mulle-clang-80
+mkdir -p mulle-clang-80/src
 cd mulle-clang-80
-mkdir src
-git clone -b mulle_objclang_70 https://github.com/Codeon-GmbH/mulle-clang
+git clone -d src/mulle-clang \
+          -b mulle_objclang_70 \
+          https://github.com/Codeon-GmbH/mulle-clang
 ```
-Change `bin/migrate-to-next-release` to newer values:
+
+Edit `src/mulle-clang/bin/migrate-to-next-release` to newer values:
 
 ```
 -OLD_LLVM_BRANCH="release_60"
@@ -25,8 +27,9 @@ Change `bin/migrate-to-next-release` to newer values:
 +NEW_MULLE_DEV_BRANCH="mulle_objclang_80"
 ```
 
-Edit `bin/install-mulle-clang` to new version values. If you want to check against a release candidate
-of llvm, just uncomment the LLVM_RC line and set the proper number:
+Edit `src/mulle-clang/bin/install-mulle-clang` to new version values. If you want to 
+check against a release candidate of llvm, just uncomment the LLVM_RC line and set 
+the proper number:
 
 ```
 -MULLE_CLANG_VERSION="7.0.0.0"
@@ -44,6 +47,7 @@ In the best case that's all the edits we need.
 Ensure that the git remote **llvm** is present, and add if not:
 
 ```
+cd src/mulle-clang
 git remote
 git remote add llvm https://github.com/llvm-mirror/clang.git
 ```
@@ -81,8 +85,6 @@ You should be on branch `mulle_objclang_80`.
 cd ../..
 src/mulle-clang/bin/install-mulle-clang --no-lldb --separate
 ```
-
-
 
 ## Tips
 
