@@ -52,6 +52,13 @@ git add -u
 git commit -m "new version numbers for 9.0.0"
 ```
 
+### Check that the runtime load version is correct
+
+Look into `lib/CodeGen/CGObjCMulleRuntime.cpp` and possibly change:
+
+```
+#define COMPATIBLE_MULLE_OBJC_RUNTIME_LOAD_VERSION  16
+```
 
 ### Run migration script
 
