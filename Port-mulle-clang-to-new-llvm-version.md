@@ -14,7 +14,7 @@ git clone -b mulle_objclang_80 \
           src/mulle-clang
 ```
 
-Edit `src/mulle-clang/bin/migrate-to-next-release` to newer values:
+Edit `src/mulle-clang/bin/migrate-to-next-release` to newer values (showing the `diff` here):
 
 ```
 -OLD_LLVM_BRANCH="release_60"
@@ -29,7 +29,7 @@ Edit `src/mulle-clang/bin/migrate-to-next-release` to newer values:
 
 Edit `src/mulle-clang/bin/install-mulle-clang` to new version values. If you want to 
 check against a release candidate of llvm, just uncomment the LLVM_RC line and set 
-the proper number:
+the proper number (showing the `diff` here):
 
 ```
 -MULLE_CLANG_VERSION="7.0.0.0"
