@@ -40,7 +40,7 @@ the proper number (showing the `diff` here):
 +LLVM_VERSION="8.0.0"
 ```
 
-In the best case that's all the edits we need.
+In the best case that's all the edits needed.
 
 ### Run migration script
 
