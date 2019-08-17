@@ -1,56 +1,59 @@
 The key to porting is the `bin/migrate-to-next-release` script which squashes the current branch and applies it
 to the new llvm version.
 
-## Steps taken to port from llvm 7.0 to llvm 8.0
+## Steps taken to port from llvm 8.0 to llvm 9.0 (IN PROGRESS)
 
-### Checkout old mulle-clang and edit version values
+### Checkout mulle-clang 8.0
 
-Get the current version mulle-clang 7.0 and check it out. This will get converted to 8.0:
+Get the current version mulle-clang 8.0 and check it out. This will be the version to convert to 8.0.
+
 ```
-mkdir -p mulle-clang-80/src
-cd mulle-clang-80
+mkdir -p mulle-clang-90/src
+cd mulle-clang-90
 git clone -b mulle_objclang_80 \
           https://github.com/Codeon-GmbH/mulle-clang \
           src/mulle-clang
 ```
 
-Edit `src/mulle-clang/bin/migrate-to-next-release` to newer values (showing the `diff` here):
-
-```
--OLD_LLVM_BRANCH="release_60"
--OLD_MULLE_DEV_BRANCH="mulle_objclang_60"
--NEW_LLVM_BRANCH="release_70"
--NEW_MULLE_DEV_BRANCH="mulle_objclang_70"
-+OLD_LLVM_BRANCH="release_70"
-+OLD_MULLE_DEV_BRANCH="mulle_objclang_70"
-+NEW_LLVM_BRANCH="release_80"
-+NEW_MULLE_DEV_BRANCH="mulle_objclang_80"
-```
-
-Edit `src/mulle-clang/bin/install-mulle-clang` to new version values. If you want to 
-check against a release candidate of llvm, just uncomment the LLVM_RC line and set 
-the proper number (showing the `diff` here):
-
-```
--MULLE_CLANG_VERSION="7.0.0.0"
-+MULLE_CLANG_VERSION="8.0.0.0"
--MULLE_LLDB_VERSION="7.0.0.0"
-+MULLE_LLDB_VERSION="8.0.0.0"
--LLVM_VERSION="7.0.0"
-+LLVM_VERSION="8.0.0"
-```
-
-In the best case that's all the edits needed.
-
-### Run migration script
-
-Ensure that the git remote **llvm** is present, and add if not:
+Add the git remote **llvm** to fetch the new stuff from llvm:
 
 ```
 cd src/mulle-clang
-git remote
 git remote add llvm https://github.com/llvm-mirror/clang.git
 ```
+
+### Edit version values hardcoded in scripts
+
+Edit `src/mulle-clang/bin/migrate-to-next-release` to newer values (showing the `diff` here):
+
+```
+OLD_LLVM_BRANCH="release_80"
+OLD_MULLE_DEV_BRANCH="mulle_objclang_80"
+NEW_LLVM_BRANCH="release_90
+NEW_MULLE_DEV_BRANCH="mulle_objclang_90"
+```
+
+Edit `src/mulle-clang/bin/install-mulle-clang` to new version values. If you want to 
+build with a release candidate of llvm, just uncomment the LLVM_RC line and set 
+the proper number (showing the `diff` here):
+
+```
++MULLE_CLANG_VERSION="9.0.0.0"
++MULLE_LLDB_VERSION="9.0.0.0"
++LLVM_VERSION="9.0.0"
+```
+
+To keep these changes we create a temporary branch `mulle_objclang_80_90` in `src/mulle-clang`:
+
+```
+# cd src/mulle-clang
+git checkout -b mulle_objclang_80_90 
+git add -u
+git commit -m "new version numbers for 9.0.0"
+```
+
+
+### Run migration script
 
 Now run the script
 
@@ -76,15 +79,16 @@ When you think that it looks good, do a first commit:
 git commit
 ```
 
-You should be on branch `mulle_objclang_80`.
+You should be on branch `mulle_objclang_90`.
 
 
 ### Now check that it runs
-.
+
 ```
 cd ../..
 src/mulle-clang/bin/install-mulle-clang --no-lldb --separate
 ```
+
 
 ## Tips
 
