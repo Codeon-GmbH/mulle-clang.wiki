@@ -64,7 +64,7 @@ though.
 ### Resolve conflicts
 
 There will probably be some conflicts. Resolve them (Hint: use **Visual Studio Code**)
-by search for '>>>>>>'.
+by searching for '>>>>>>' and fixing the problem.
 
 ```
 ./bin/migrate-to-next-release continue
