@@ -96,6 +96,15 @@ cd ../..
 src/mulle-clang/bin/install-mulle-clang --no-lldb --separate
 ```
 
+Use it to run test cases in `mulle-objc-runtime` with `mulle-sde test`.
+
+Also check that it runs in debug mode:
+
+```
+rm -rf build/mulle-clang.d
+src/mulle-clang/bin/install-mulle-clang --no-lldb --separate --clang-debug
+```
+
 
 ## Tips
 
