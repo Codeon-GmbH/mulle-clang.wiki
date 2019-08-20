@@ -34,7 +34,7 @@ NEW_MULLE_DEV_BRANCH="mulle_objclang_90"
 ```
 
 Edit `src/mulle-clang/bin/install-mulle-clang` to new version values. If you want to 
-build with a release candidate of llvm, uncomment the LLVM_RC line and set 
+build with a release candidate of **llvm**, uncomment the `LLVM_RC` line and set 
 the proper number:
 
 ```
