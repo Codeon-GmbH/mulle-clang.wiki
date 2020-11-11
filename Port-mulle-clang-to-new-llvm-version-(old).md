@@ -1,3 +1,5 @@
+MEMO: DOES NOT WORK OUT OF THE BOX, SINCE LLVM MIGRATED TO A MONO-REPO
+
 The key to porting is the `bin/migrate-to-next-release` script which squashes the current branch and applies it
 to the new llvm version. 
 
